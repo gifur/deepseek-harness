@@ -1,14 +1,15 @@
 /** Mandatory-update policy, independent of local business traffic and updater artifacts. */
 
 import { valid } from 'semver'
-import { platformClientHeaders, type AccountClientMetadata } from '@deepseek-ai/dsh-deepseek-account'
+import type { AccountClientMetadata } from '@deepseek-ai/dsh-deepseek-account'
+import { platformClientHeaders } from '@deepseek-ai/dsh-deepseek-account/client-metadata'
 
 /** Installed release identity; no field is supplied by a renderer. */
 export interface DesktopPolicyIdentity {
   readonly platform: 'win32' | 'darwin'
   readonly bundledDshVersion: string
   readonly arch: 'x64' | 'arm64'
-  readonly channel: 'nightly' | 'stable'
+  readonly channel: 'nightly' | 'stable' | 'develop'
 }
 
 /** Validated deployment choices; test authentication is explicitly enabled, never inferred from a redirect. */

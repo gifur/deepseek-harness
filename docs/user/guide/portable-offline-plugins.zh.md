@@ -59,12 +59,12 @@ Get-FileHash -Algorithm SHA256 D:\OfflinePlugins\transfer\example-plugin-1.0.0.t
 
 ## 可复现的 GitHub 案例
 
-本案例使用 DeepSeek Harness 仓库中的 [`@local/my-decoration` 示例插件](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/preset/agent-preset/skills/cordis-plugin-development/templates/decoration)。它是一个最小的预构建 bundle，没有另行声明的运行时依赖。
+本案例使用 DeepSeek Harness 仓库中的 [`@local/my-decoration` 示例插件](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/preset/agent-preset/skills/dsh-doc/templates/decoration)。它是一个最小的预构建 bundle，没有另行声明的运行时依赖。
 
 在准备电脑上通过 **Code → Download ZIP** 下载仓库并解压，然后选择以下插件根目录：
 
 ```text
-D:\OfflinePlugins\deepseek-harness-master\packages\preset\agent-preset\skills\cordis-plugin-development\templates\decoration
+D:\OfflinePlugins\deepseek-harness-master\packages\preset\agent-preset\skills\dsh-doc\templates\decoration
 ```
 
 执行上一节中的 PowerShell 检查。结果应当显示名称 `@local/my-decoration`、版本 `1.0.0`、patch `./cordis.patch.yml`，并确认 patch 文件存在。在该目录中打包：
