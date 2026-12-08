@@ -58,7 +58,10 @@ Start with the [development guide](docs/development.md) and [architecture docume
 
 Build the unsigned Windows x64 internal portable ZIP with:
 
-```sh
+```powershell
+$env:ELECTRON_GET_USE_PROXY = "true"
+$env:HTTPS_PROXY = "http://127.0.0.1:7890"
+$env:HTTP_PROXY = $env:HTTPS_PROXY
 pnpm run package:desktop:portable
 ```
 

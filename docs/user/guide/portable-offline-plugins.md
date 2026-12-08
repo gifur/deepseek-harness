@@ -59,12 +59,12 @@ Get-FileHash -Algorithm SHA256 D:\OfflinePlugins\transfer\example-plugin-1.0.0.t
 
 ## Reproducible GitHub example
 
-This case uses the [`@local/my-decoration` sample plugin](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/preset/agent-preset/skills/cordis-plugin-development/templates/decoration) in the DeepSeek Harness repository. It is a minimal prebuilt bundle with no separately declared runtime dependencies.
+This case uses the [`@local/my-decoration` sample plugin](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/preset/agent-preset/skills/dsh-doc/templates/decoration) in the DeepSeek Harness repository. It is a minimal prebuilt bundle with no separately declared runtime dependencies.
 
 On the preparation computer, download the repository with **Code → Download ZIP**, extract it, and select this plugin root:
 
 ```text
-D:\OfflinePlugins\deepseek-harness-master\packages\preset\agent-preset\skills\cordis-plugin-development\templates\decoration
+D:\OfflinePlugins\deepseek-harness-master\packages\preset\agent-preset\skills\dsh-doc\templates\decoration
 ```
 
 Run the PowerShell checks from the previous section. They report the name `@local/my-decoration`, version `1.0.0`, patch `./cordis.patch.yml`, and an existing patch file. From that directory, package it:
