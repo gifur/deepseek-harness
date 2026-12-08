@@ -14,6 +14,16 @@ The setup tutorial takes a new contributor from prerequisites to a checked check
 - Git 2.26 or newer; hook setup enables Git's worktree-specific configuration extension.
 - Optional: a DeepSeek API key for the Web, headless, and ACP automation demos and real-API e2e tests.
 
+For a native Windows checkout, the source build requires Node.js, the repository-pinned pnpm version, Git, and access to the package sources used by `pnpm install`. Web builds use the same toolchain. Desktop packaging and dependencies that fall back to compiling native code may also require Visual C++ Build Tools; Python is needed for Python SDK work and some native build chains, not for the TypeScript/Web build itself. The [Windows packaging guide](../apps/desktop/windows-signing/README.md) covers packaging-specific tools.
+
+To check the current machine and manually supplied internal download locations, run the PowerShell preflight from the repository root:
+
+```powershell
+pwsh -NoProfile -File scripts/check-windows-build-prerequisites.ps1 -NpmRegistry https://npm.example.internal/ -DownloadUrl https://downloads.example.internal/tool.zip
+```
+
+The registry check reads the repository's locked TypeScript version, requests its metadata, then probes the returned tarball URL; configure the internal registry to return an internal tarball URL if external npm access is unavailable. `-NpmRegistry` accepts HTTP or HTTPS; use HTTP only for a trusted internal mirror. Each `-DownloadUrl` is an optional HTTPS resource to probe. No network request runs unless a registry or URL is supplied. Use `-SkipNetwork` for environment-only checks and `-Json` for machine-readable output. The script reports tool versions found on the current Windows system and returns a nonzero exit code for failed required tools or supplied network probes.
+
 ### Windows and WSL 2
 
 On Windows, you can develop with native tools or use WSL 2 for a Linux environment. WSL 2 is useful for verifying Linux behavior and for using Linux toolchains when native dependency compilation or filesystem permissions obstruct Windows development. Each environment needs its own runtime, build tools, and permissions; WSL is optional.

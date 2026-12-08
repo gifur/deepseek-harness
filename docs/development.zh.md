@@ -16,6 +16,16 @@
 - Git 2.26 或更高版本；钩子设置会启用 Git 的 worktree 专属配置扩展。
 - 可选：一个 DeepSeek API key，用于 Web、headless 和 ACP（Agent Client Protocol）自动化 agent（智能体）演示以及真实 API 的 e2e 测试。
 
+原生 Windows checkout 的源码构建需要 Node.js、仓库固定版本的 pnpm、Git，以及访问 `pnpm install` 所需软件包源的能力。Web 构建使用相同工具链。Desktop 打包以及回退到源码编译的原生依赖可能还需要 Visual C++ Build Tools；Python SDK 工作和部分原生构建链需要 Python，但 TypeScript/Web 构建本身不需要它。[Windows 打包指南](../apps/desktop/windows-signing/README.zh.md)介绍打包专用工具。
+
+要检查当前机器以及手工指定的内网下载地址，请在仓库根目录运行 PowerShell 预检脚本：
+
+```powershell
+pwsh -NoProfile -File scripts/check-windows-build-prerequisites.ps1 -NpmRegistry https://npm.example.internal/ -DownloadUrl https://downloads.example.internal/tool.zip
+```
+
+Registry 检查会读取仓库锁定的 TypeScript 版本，请求其元数据，再探测响应中的 tarball 地址；如果内网无法访问外部 npm，请将内部 registry 配置为返回内网 tarball 地址。`-NpmRegistry` 支持 HTTP 或 HTTPS；HTTP 仅用于可信内网镜像。每个 `-DownloadUrl` 都是可选的 HTTPS 资源探测目标。未提供 registry 或 URL 时不会发起网络请求。使用 `-SkipNetwork` 只检查本机环境，使用 `-Json` 输出机器可读结果。脚本会报告当前 Windows 系统找到的工具版本；必需工具或已提供的网络探测失败时返回非零退出码。
+
 ### Windows 与 WSL 2
 
 在 Windows 上，可以使用原生工具开发，也可以通过 WSL 2 使用 Linux 环境。WSL 2 既可用于验证 Linux 行为，也可在原生依赖编译或文件系统权限阻碍 Windows 开发时提供使用 Linux 工具链的途径。每种环境都需要准备相应的运行时、编译工具和权限；WSL 是可选项。
