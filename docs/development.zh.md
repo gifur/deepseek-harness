@@ -18,13 +18,13 @@
 
 原生 Windows checkout 的源码构建需要 Node.js、仓库固定版本的 pnpm、Git，以及访问 `pnpm install` 所需软件包源的能力。Web 构建使用相同工具链。Desktop 打包以及回退到源码编译的原生依赖可能还需要 Visual C++ Build Tools；Python SDK 工作和部分原生构建链需要 Python，但 TypeScript/Web 构建本身不需要它。[Windows 打包指南](../apps/desktop/windows-signing/README.zh.md)介绍打包专用工具。
 
-要检查当前机器以及手工指定的内网下载地址，请在仓库根目录运行 PowerShell 预检脚本：
+要检查检出目录之外的 Windows 机器，请将 `scripts/check-windows-build-prerequisites.ps1` 复制到 `package.json` 和 `pnpm-lock.yaml` 旁边，再从该目录运行：
 
 ```powershell
-pwsh -NoProfile -File scripts/check-windows-build-prerequisites.ps1 -NpmRegistry https://npm.example.internal/ -DownloadUrl https://downloads.example.internal/tool.zip
+pwsh -NoProfile -File ./check-windows-build-prerequisites.ps1 -Package typescript -ReportPath ./preflight.json
 ```
 
-Registry 检查会读取仓库锁定的 TypeScript 版本，请求其元数据，再探测响应中的 tarball 地址；如果内网无法访问外部 npm，请将内部 registry 配置为返回内网 tarball 地址。`-NpmRegistry` 支持 HTTP 或 HTTPS；HTTP 仅用于可信内网镜像。每个 `-DownloadUrl` 都是可选的 HTTPS 资源探测目标。未提供 registry 或 URL 时不会发起网络请求。使用 `-SkipNetwork` 只检查本机环境，使用 `-Json` 输出机器可读结果。脚本会报告当前 Windows 系统找到的工具版本；必需工具或已提供的网络探测失败时返回非零退出码。
+脚本从 `package.json` 读取 Node 版本要求和 pnpm 固定版本，并从 `pnpm-lock.yaml` 读取包版本。它通过当前 npm 源下载所选软件包的完整归档到临时缓存，并与锁文件中的完整性值比对；`-Package typescript` 会选择锁定的所有 TypeScript 版本，`-NpmRegistry https://npm.example.internal/` 则为本次运行覆盖 npm 源。默认探测构建和原生工具相关软件包以及直接 tarball 依赖；`-AllPackages` 会下载锁文件中的每个软件包，包括其他操作系统的可选包，可能传输数 GB 数据。`-DownloadUrl` 可追加 HTTPS 资源探测；`-Desktop` 还会检查 Visual C++ Build Tools、Windows SDK 头文件及锁定版本的 Electron 发布归档。使用 `-SkipNetwork` 只检查本机条件，使用 `-Json` 输出机器可读结果。预检成功不代表已经运行 `pnpm install` 或 `pnpm run build`；警告会标明这些尚未执行的步骤及未检查的软件包下载。
 
 ### Windows 与 WSL 2
 

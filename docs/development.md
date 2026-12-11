@@ -16,13 +16,13 @@ The setup tutorial takes a new contributor from prerequisites to a checked check
 
 For a native Windows checkout, the source build requires Node.js, the repository-pinned pnpm version, Git, and access to the package sources used by `pnpm install`. Web builds use the same toolchain. Desktop packaging and dependencies that fall back to compiling native code may also require Visual C++ Build Tools; Python is needed for Python SDK work and some native build chains, not for the TypeScript/Web build itself. The [Windows packaging guide](../apps/desktop/windows-signing/README.md) covers packaging-specific tools.
 
-To check the current machine and manually supplied internal download locations, run the PowerShell preflight from the repository root:
+To inspect a Windows machine outside the checkout, copy `scripts/check-windows-build-prerequisites.ps1` beside `package.json` and `pnpm-lock.yaml`, then run it from that directory:
 
 ```powershell
-pwsh -NoProfile -File scripts/check-windows-build-prerequisites.ps1 -NpmRegistry https://npm.example.internal/ -DownloadUrl https://downloads.example.internal/tool.zip
+pwsh -NoProfile -File ./check-windows-build-prerequisites.ps1 -Package typescript -ReportPath ./preflight.json
 ```
 
-The registry check reads the repository's locked TypeScript version, requests its metadata, then probes the returned tarball URL; configure the internal registry to return an internal tarball URL if external npm access is unavailable. `-NpmRegistry` accepts HTTP or HTTPS; use HTTP only for a trusted internal mirror. Each `-DownloadUrl` is an optional HTTPS resource to probe. No network request runs unless a registry or URL is supplied. Use `-SkipNetwork` for environment-only checks and `-Json` for machine-readable output. The script reports tool versions found on the current Windows system and returns a nonzero exit code for failed required tools or supplied network probes.
+The script reads the Node engine and pnpm pin from `package.json` and package versions from `pnpm-lock.yaml`. It checks the configured npm registry by downloading selected complete package archives into a temporary cache, then compares their integrity with the lockfile; `-Package typescript` selects every locked TypeScript version, and `-NpmRegistry https://npm.example.internal/` overrides the registry for that run. The default probe selects build and native-tool packages plus direct tarball dependencies; `-AllPackages` downloads every lockfile package, including other operating systems' optional packages, and may transfer many gigabytes. `-DownloadUrl` probes additional HTTPS resources, while `-Desktop` also checks for Visual C++ Build Tools, Windows SDK headers, and the pinned Electron release archive. Use `-SkipNetwork` for local checks and `-Json` for machine-readable output. A successful preflight does not run `pnpm install` or `pnpm run build`; warnings identify these remaining checks and any untested dependency downloads.
 
 ### Windows and WSL 2
 
